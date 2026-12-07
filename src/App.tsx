@@ -54,13 +54,13 @@ function App() {
               ))}
               <img
                 src={headShot.img.src}
-                alt='Bobblehead of Jonathan holding a golf club'
+                alt='Stop-motion style figure of Jonathan holding a golf club'
                 width={headShot.img.w}
                 height={headShot.img.h}
               />
             </picture>
             <figcaption>
-              <span>Official likeness,</span> <span>bobblehead edition.</span>
+              <span>Official likeness,</span> <span>stop-motion edition.</span>
             </figcaption>
           </figure>
           <div className='hero-text'>

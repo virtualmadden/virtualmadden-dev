@@ -6,7 +6,7 @@ describe('App', () => {
   it('introduces Jonathan', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Hi, I'm Jonathan.")
-    expect(screen.getByRole('img')).toHaveAccessibleName(/bobblehead/i)
+    expect(screen.getByRole('img')).toHaveAccessibleName(/golf club/i)
   })
 
   it('offers the portrait as AVIF and WebP ahead of the JPEG fallback', () => {
