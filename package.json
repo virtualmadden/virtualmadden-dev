@@ -21,24 +21,21 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "eslint": "^10.15.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "fallow": "^3.45.0",
-    "globals": "^17.14.0",
+    "fallow": "^3.53.0",
+    "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.73.0",
-    "vite": "^8.3.8",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
     "vite-imagetools": "^12.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@4.18.1",
-  "resolutions": {
-    "minimatch": "^11.0.1"
-  }
+  "packageManager": "yarn@4.18.1"
 }
