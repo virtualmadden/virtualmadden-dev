@@ -1,12 +1,12 @@
 export const intro = {
   location: 'Portland, OR',
   greeting: "Hi, I'm Jonathan.",
-  lead: "I'm a senior full-stack engineer who builds the platforms other engineers quietly rely on, then makes them a little less painful to use.",
+  lead: "I'm a senior full-stack engineer who builds products and platforms people rely on, then makes them a little less painful to use.",
   status: 'Always looking for new adventures',
 }
 
 export const about =
-  "I've spent more than 12 years building software in Portland, most recently on the internal platforms Nike's engineers used to find documentation, ship services, and manage access. I care about the unglamorous parts done well: clear ownership, infrastructure as code, and automation that gives people their time back. My favorite work sits where product and engineering meet, talking with the people who use a tool and then making it better for them."
+  "I've spent my career building both customer-facing products and the internal tools and platforms that keep teams moving. I care about the unglamorous parts of engineering done well: clear ownership, infrastructure as code, and automation that gives people their time back. My favorite work sits where product and engineering meet, talking with the people who use what I build and then making it better for them. Away from the keyboard, I'm usually dialing in a cup of coffee or trying to keep a golf ball in the fairway."
 
 type Role = {
   company: string
@@ -16,6 +16,12 @@ type Role = {
 }
 
 export const career: Role[] = [
+  {
+    company: 'GameChanger',
+    title: 'Senior Software Engineer',
+    years: '2026 - Present',
+    story: 'Just getting started — more to come.',
+  },
   {
     company: 'Nike',
     title: 'Senior Software Engineer',
@@ -45,7 +51,7 @@ export const career: Role[] = [
 ]
 
 export const strengths = [
-  'Developer platforms people actually choose to use',
+  'Products and platforms people actually choose to use',
   'Infrastructure as code with Terraform, GitHub Actions, and AWS',
   'Search that finds the right thing on the first try',
   'Turning manual chores into automation, and lately into agents',
