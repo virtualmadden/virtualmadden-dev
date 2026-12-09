@@ -1,6 +1,6 @@
 # Jonathan Madden
 
-> Senior full-stack engineer in Portland, OR, building developer platforms, infrastructure as code, and the automation around them.
+> Senior full-stack engineer in Portland, OR, building products, developer platforms, infrastructure as code, and the automation around them.
 
 virtualmadden.dev is a single page: a short introduction, a career timeline, strengths, and personal projects.
 
@@ -14,7 +14,7 @@ virtualmadden.dev is a single page: a short introduction, a career timeline, str
 
 ## Strengths
 
-- Developer platforms people actually choose to use
+- Products and platforms people actually choose to use
 - Infrastructure as code with Terraform, GitHub Actions, and AWS
 - Search that finds the right thing on the first try
 - Turning manual chores into automation, and lately into agents
