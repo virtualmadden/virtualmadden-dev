@@ -89,16 +89,22 @@ a {
 }
 
 .page {
+  --section-gap: 3rem;
   max-width: 52rem;
   margin: 0 auto;
   padding: 2rem 1rem;
   display: grid;
-  gap: 3rem;
+  gap: var(--section-gap);
 }
 
-.intro {
+.page > main {
   display: grid;
-  gap: 2rem;
+  gap: var(--section-gap);
+}
+
+/* The hero and about paragraph read as one introduction, so they sit closer than other sections. */
+.hero + main {
+  margin-top: calc(2rem - var(--section-gap));
 }
 
 section,
@@ -217,8 +223,8 @@ h1 {
 
 @media (min-width: 40rem) {
   .page {
+    --section-gap: 4rem;
     padding: 2.5rem 1.5rem 2rem;
-    gap: 4rem;
   }
 
   /* Desktop spacing is tight enough that the whole page fits a 4K screen at native scaling. */
@@ -487,7 +493,7 @@ h3 {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  border-radius: 0.75rem;
 }
 
 .projects h3 a:focus-visible {
@@ -590,7 +596,12 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   .links a,
-  .projects li {
+  .projects li,
+  .projects .arrow {
     transition: none;
+  }
+
+  .projects li:has(a):hover {
+    translate: none;
   }
 }
