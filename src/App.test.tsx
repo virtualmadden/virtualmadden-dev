@@ -54,6 +54,15 @@ describe('App', () => {
     expect(within(card('Coffee Passport')).getByText('Brewing')).toBeInTheDocument()
   })
 
+  it('keeps header and footer landmarks outside main', () => {
+    render(<App />)
+    const main = screen.getByRole('main')
+    const banner = screen.getByRole('banner')
+    const contentinfo = screen.getByRole('contentinfo')
+    expect(main).not.toContainElement(banner)
+    expect(main).not.toContainElement(contentinfo)
+  })
+
   it('links out to every profile once, from the header', () => {
     render(<App />)
     const header = screen.getByRole('banner')

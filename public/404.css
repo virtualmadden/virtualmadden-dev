@@ -60,3 +60,9 @@ a {
   color: var(--accent);
   font-weight: 600;
 }
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
+}

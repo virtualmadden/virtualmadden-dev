@@ -11,6 +11,21 @@ virtualmadden.dev is a single page: a short introduction, a career timeline, str
 - RMLS, QA Engineer, then Software Engineer (2010 - 2014).
 - Portland State University: BS Computer Science, BS Micro / Molecular Biology.
 
+## Strengths
+
+- Developer platforms people actually choose to use
+- Infrastructure as code with Terraform, GitHub Actions, and AWS
+- Search that finds the right thing on the first try
+- Turning manual chores into automation, and lately into agents
+- Mentoring, code review, and calm on-call
+
+## Personal projects
+
+- [gac-redux](https://github.com/virtualmadden/gac-redux): a from-scratch Rust CLI for AWS IAM Identity Center logins that writes native SSO profiles and sets your default role from a list.
+- Coffee Passport (Brewing): bringing a coffee journey to life, one cup and one commit at a time.
+- [Lambda API template](https://github.com/virtualmadden/aws-lambda-terraform-api): a GitHub template for a Node.js and TypeScript API on AWS Lambda behind API Gateway, with Terraform and OIDC deploys from GitHub Actions.
+- [React SPA template](https://github.com/virtualmadden/aws-react-terraform-spa): a GitHub template for a React and TypeScript SPA on S3 and CloudFront, with Terraform and keyless GitHub Actions deploys.
+
 ## Links
 
 - [LinkedIn](https://www.linkedin.com/in/virtualmadden)

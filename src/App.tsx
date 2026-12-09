@@ -43,94 +43,93 @@ function Tag({ text }: { text?: string }) {
 
 function App() {
   return (
-    <main className='page'>
-      {/* The hero and about paragraph read as one introduction, so they sit closer than other sections. */}
-      <div className='intro'>
-        <header className='hero'>
-          <figure className='portrait'>
-            <picture>
-              {Object.entries(headShot.sources).map(([format, srcSet]) => (
-                <source key={format} type={`image/${format}`} srcSet={srcSet} sizes={portraitSizes} />
-              ))}
-              <img
-                src={headShot.img.src}
-                alt='Stop-motion style figure of Jonathan holding a golf club'
-                width={headShot.img.w}
-                height={headShot.img.h}
-              />
-            </picture>
-            <figcaption>
-              <span>Official likeness,</span> <span>stop-motion edition.</span>
-            </figcaption>
-          </figure>
-          <div className='hero-text'>
-            <p className='eyebrow'>{intro.location}</p>
-            <h1>{intro.greeting}</h1>
-            <p className='lead'>{intro.lead}</p>
-            <div className='hero-actions'>
-              <p className='status'>
-                <span className='status-dot' aria-hidden='true' />
-                {intro.status}
-              </p>
-              <Links />
-            </div>
+    <div className='page'>
+      <header className='hero'>
+        <figure className='portrait'>
+          <picture>
+            {Object.entries(headShot.sources).map(([format, srcSet]) => (
+              <source key={format} type={`image/${format}`} srcSet={srcSet} sizes={portraitSizes} />
+            ))}
+            <img
+              src={headShot.img.src}
+              alt='Stop-motion style figure of Jonathan holding a golf club'
+              width={headShot.img.w}
+              height={headShot.img.h}
+            />
+          </picture>
+          <figcaption>
+            <span>Official likeness,</span> <span>stop-motion edition.</span>
+          </figcaption>
+        </figure>
+        <div className='hero-text'>
+          <p className='eyebrow'>{intro.location}</p>
+          <h1>{intro.greeting}</h1>
+          <p className='lead'>{intro.lead}</p>
+          <div className='hero-actions'>
+            <p className='status'>
+              <span className='status-dot' aria-hidden='true' />
+              {intro.status}
+            </p>
+            <Links />
           </div>
-        </header>
+        </div>
+      </header>
 
+      <main>
         <section aria-label='About' className='about'>
           <p>{about}</p>
         </section>
-      </div>
 
-      <section aria-labelledby='career'>
-        <h2 id='career'>Career, abridged</h2>
-        <ol className='timeline' aria-labelledby='career'>
-          {career.map((role) => (
-            <li key={role.company}>
-              <div className='role-heading'>
-                <h3>{role.company}</h3>
-                {role.years && <span className='years'>{role.years}</span>}
-              </div>
-              <p className='role-title'>{role.title}</p>
-              {role.story && <p>{role.story}</p>}
-            </li>
-          ))}
-        </ol>
-        <div className='strengths'>
-          <h3 id='strengths'>Along the way, I got good at</h3>
-          <ul aria-labelledby='strengths'>
-            {strengths.map((strength) => (
-              <li key={strength}>{strength}</li>
+        <section aria-labelledby='career'>
+          <h2 id='career'>Career, abridged</h2>
+          <ol className='timeline' aria-labelledby='career'>
+            {career.map((role) => (
+              <li key={role.company}>
+                <div className='role-heading'>
+                  <h3>{role.company}</h3>
+                  {role.years && <span className='years'>{role.years}</span>}
+                </div>
+                <p className='role-title'>{role.title}</p>
+                {role.story && <p>{role.story}</p>}
+              </li>
+            ))}
+          </ol>
+          <div className='strengths'>
+            <h3 id='strengths'>Along the way, I got good at</h3>
+            <ul aria-labelledby='strengths'>
+              {strengths.map((strength) => (
+                <li key={strength}>{strength}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby='projects'>
+          <h2 id='projects'>Personal projects</h2>
+          <ul className='projects'>
+            {projects.map((project) => (
+              <li key={project.name}>
+                <div className='project-heading'>
+                  <h3>
+                    {project.href ? (
+                      <a href={project.href} rel='noopener' target='_blank'>
+                        {project.name}
+                        <span className='arrow' aria-hidden='true'>
+                          ↗
+                        </span>
+                      </a>
+                    ) : (
+                      project.name
+                    )}
+                  </h3>
+                  <Tag text={projectTag(project)} />
+                </div>
+                <p>{project.blurb}</p>
+              </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby='projects'>
-        <h2 id='projects'>Personal projects</h2>
-        <ul className='projects'>
-          {projects.map((project) => (
-            <li key={project.name}>
-              <div className='project-heading'>
-                <h3>
-                  {project.href ? (
-                    <a href={project.href} rel='noopener' target='_blank'>
-                      {project.name}
-                      <span className='arrow' aria-hidden='true'>
-                        ↗
-                      </span>
-                    </a>
-                  ) : (
-                    project.name
-                  )}
-                </h3>
-                <Tag text={projectTag(project)} />
-              </div>
-              <p>{project.blurb}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        </section>
+      </main>
 
       <footer className='footer'>
         <p className='fine-print'>
@@ -138,7 +137,7 @@ function App() {
           necessary.
         </p>
       </footer>
-    </main>
+    </div>
   )
 }
 
