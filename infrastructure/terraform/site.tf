@@ -66,9 +66,9 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
 
-# The managed SecurityHeadersPolicy's headers, plus a CSP. The page loads nothing from
-# other origins and has no inline scripts or styles, so everything is limited to 'self'.
-# connect-src lets same-origin fetches (robots.txt, llms.txt) through for auditing tools.
+# Security headers and a strict CSP. The page loads nothing from other origins and has
+# no inline scripts or styles, so everything is limited to 'self'. connect-src lets
+# same-origin fetches (robots.txt, llms.txt) through for auditing tools.
 resource "aws_cloudfront_response_headers_policy" "security_headers" {
   name = "virtualmadden-dev-security-headers"
 
@@ -106,13 +106,50 @@ resource "aws_cloudfront_response_headers_policy" "security_headers" {
       referrer_policy = "strict-origin-when-cross-origin"
       override        = true
     }
-
-    xss_protection {
-      protection = true
-      mode_block = true
-      override   = true
-    }
   }
+}
+
+# Redirect www.<domain> to the apex at the edge so every link lands on one canonical URL.
+resource "aws_cloudfront_function" "www_redirect" {
+  name    = "virtualmadden-dev-www-redirect"
+  runtime = "cloudfront-js-2.0"
+  comment = "Redirect www.${local.domain_name} to https://${local.domain_name}"
+  publish = true
+
+  code = <<-JS
+    function formatQuery(querystring) {
+      const parts = [];
+      for (const key in querystring) {
+        const entry = querystring[key];
+        if (entry.multiValue) {
+          for (let i = 0; i < entry.multiValue.length; i++) {
+            const v = entry.multiValue[i].value;
+            parts.push(v === '' ? key : key + '=' + v);
+          }
+        } else {
+          parts.push(entry.value === '' ? key : key + '=' + entry.value);
+        }
+      }
+      return parts.length ? '?' + parts.join('&') : '';
+    }
+
+    function handler(event) {
+      const request = event.request;
+      const host = request.headers.host && request.headers.host.value.toLowerCase();
+      if (host === 'www.${local.domain_name}') {
+        return {
+          statusCode: 301,
+          statusDescription: 'Moved Permanently',
+          headers: {
+            location: {
+              value: 'https://${local.domain_name}' + request.uri + formatQuery(request.querystring),
+            },
+          },
+        };
+      }
+      return request;
+    }
+  JS
 }
 
 resource "aws_cloudfront_distribution" "site" {
@@ -138,6 +175,11 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
     response_headers_policy_id = aws_cloudfront_response_headers_policy.security_headers.id
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.www_redirect.arn
+    }
   }
 
   # One page and no client routes, so unknown paths are real 404s. S3 answers missing
